@@ -333,6 +333,31 @@ img { max-width: 100%; height: auto; display: block; }
 
 .project-content { padding: 24px; }
 
+/* Project card alignment
+   Fallback: cards are flex columns and the description grows, so the tags and
+   links always sit at the bottom of every card. */
+.project-card { display: flex; flex-direction: column; }
+.project-content { display: flex; flex-direction: column; flex: 1; }
+.project-description { flex: 1; }
+
+/* Full alignment: with subgrid, the category, title, description, tags and links
+   of every card share the same rows, so each one lines up across the cards even
+   when a title wraps onto two lines. */
+@supports (grid-template-rows: subgrid) {
+  .project-card {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .project-content {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
 .project-category {
   display: block;
   font-size: 12px;
