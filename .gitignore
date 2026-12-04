@@ -1,0 +1,9 @@
+# Portfolio site git ignore
+# Dependencies
+node_modules/
+# Build artifacts
+dist/
+/*.env*
+# OS-generated files
+.DS_Store
+Thumbs.db
